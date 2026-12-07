@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ai-loan-assistant
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: "7860"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: REVIEWER_PASSWORD
+        sync: false
+      - key: REVIEWER_SESSION_MINUTES
+        value: "30"
+      - key: MASK_OCR_TEXT
+        value: "1"
